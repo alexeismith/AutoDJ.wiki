@@ -1,0 +1,2 @@
+This guide will give you a crash course in the architecture of AutoDJ.
+If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims.
