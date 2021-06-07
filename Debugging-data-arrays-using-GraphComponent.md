@@ -9,3 +9,7 @@ The steps below show how to graph the data of an onset strength array...
 6. View the graph! You can hover over a point to see its value
 
 ![Steps to use GraphComponent](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/GraphComponent%20Usage.png)
+
+You can display arrays with positive _and_ negative values, such as raw audio data:
+
+![GraphComponent showing audio data](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/GraphComponent%20Waveform.png)
