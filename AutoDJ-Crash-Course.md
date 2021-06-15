@@ -1,6 +1,8 @@
 This guide will give you a crash course in the architecture of AutoDJ.
 If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims.
 
+For a much more detailed review of the project, please see the associated [master's thesis](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Alexei%20Smith%20-%20Automating%20Music%20Performance.pdf). This is too large to view on GitHub, so it must be downloaded.
+
 ![TopLevelClasses.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/TopLevelClasses.png)
 
 A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is [`MainComponent`](https://github.com/alexeismith/AutoDJ/blob/master/Source/MainComponent.hpp), which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
