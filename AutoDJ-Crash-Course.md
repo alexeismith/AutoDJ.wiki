@@ -3,23 +3,23 @@ If you haven't already, please see the [README](https://github.com/alexeismith/A
 
 [Top architecture]
 
-A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is `MainComponent`, which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
+A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is [`MainComponent`](https://github.com/alexeismith/AutoDJ/blob/master/Source/MainComponent.hpp), which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
 
 The model is split into three areas of functionality: DJ mixing decisions, audio processing and data management. The diagram below gives a closer look at the classes that manage these activities.
 
 [Top level models]
 
-`ArtificialDJ` handles the choosing of tracks to play, as well the deciding when and how they should be mixed together. It has a random generator which encourages novelty in the decision making, using Gaussian-weighting to lean it towards 'sensible' decisions, where appropriate.
+[`ArtificialDJ`](https://github.com/alexeismith/AutoDJ/blob/master/Source/ArtificialDJ.hpp) handles the choosing of tracks to play, as well the deciding when and how they should be mixed together. It has a random generator which encourages novelty in the decision making, using Gaussian-weighting to lean it towards 'sensible' decisions, where appropriate.
 
-`AudioProcessor` delegates most of the audio signal processing to two instances of `TrackProcessor`, which apply time-stretching, filtering and gain attenuation - the parameters of which are determined by the decisions from ArtificialDJ.
+[`AudioProcessor`](https://github.com/alexeismith/AutoDJ/blob/master/Source/AudioProcessor.hpp) delegates most of the audio signal processing to two instances of [`TrackProcessor`](https://github.com/alexeismith/AutoDJ/blob/master/Source/TrackProcessor.hpp), which apply time-stretching, filtering and gain attenuation - the parameters of which are determined by the decisions from [`ArtificialDJ`](https://github.com/alexeismith/AutoDJ/blob/master/Source/ArtificialDJ.hpp).
 
-Both `ArtificialDJ` and `AudioProcessor` interact frequently with `DataManager`, which handles the logistics of data storage throughout AutoDJ including track information and audio. It also owns the MIR analysis pipeline, since this primarily deals with track data.
+Both [`ArtificialDJ`](https://github.com/alexeismith/AutoDJ/blob/master/Source/ArtificialDJ.hpp) and [`AudioProcessor`](https://github.com/alexeismith/AutoDJ/blob/master/Source/AudioProcessor.hpp) interact frequently with [`DataManager`](https://github.com/alexeismith/AutoDJ/blob/master/Source/DataManager.hpp), which handles the logistics of data storage throughout AutoDJ including track information and audio. It also owns the MIR analysis pipeline, since this primarily deals with track data.
 
 ## Data Management
 
-`DataManager` owns all the track information used by `ArtificialDJ` and `AudioProcessor`. It has a central array to store the `TrackInfo` objects relating to every track shown in the library. Elements in this array are updated when a track is added, analysed or played by the system. 
+[`DataManager`](https://github.com/alexeismith/AutoDJ/blob/master/Source/DataManager.hpp) owns all the track information used by [`ArtificialDJ`](https://github.com/alexeismith/AutoDJ/blob/master/Source/ArtificialDJ.hpp) and [`AudioProcessor`](https://github.com/alexeismith/AutoDJ/blob/master/Source/AudioProcessor.hpp). It has a central array to store the [`TrackInfo`](https://github.com/alexeismith/AutoDJ/blob/master/Source/TrackInfo.hpp) objects relating to every track shown in the library. Elements in this array are updated when a track is added, analysed or played by the system. 
 
-The `TrackInfo` array is only operational during runtime; for persistent storage, `DataManager` uses an SQLite database. This is also updated whenever a track is added or analysed. Note that the database filename starts with a '.', which hides it from view by default on a Mac. This helps prevent the average user from being confused by its presence, or even interfering with the data inside.
+The [`TrackInfo`](https://github.com/alexeismith/AutoDJ/blob/master/Source/TrackInfo.hpp) array is only operational during runtime; for persistent storage, [`DataManager`](https://github.com/alexeismith/AutoDJ/blob/master/Source/DataManager.hpp) uses an SQLite database. This is also updated whenever a track is added or analysed. Note that the database filename starts with a '.', which hides it from view by default on a Mac. This helps prevent the average user from being confused by its presence, or even interfering with the data inside.
 
 While a filename is assured to be unique within a given directory, we cannot assume it always points to the same data. An audio file could have been modified or replaced since AutoDJ was last launched. If we don’t check the data inside, AutoDJ could associate old analysis results with unseen audio data, which would result in poor DJ mixing. To prevent this situation, the system stores a hash of every audio file, which represents the data in a single value. The hash value of existing track data can be compared to the data found when a directory is selected at launch. If the hashes differ, the audio file will be marked for re-analysis. 
 
