@@ -1,13 +1,13 @@
 This guide will give you a crash course in the architecture of AutoDJ.
 If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims.
 
-[Top architecture]
+![TopLevelClasses.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/TopLevelClasses.png)
 
 A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is [`MainComponent`](https://github.com/alexeismith/AutoDJ/blob/master/Source/MainComponent.hpp), which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
 
 The model is split into three areas of functionality: DJ mixing decisions, audio processing and data management. The diagram below gives a closer look at the classes that manage these activities.
 
-[Top level models]
+![TopLevelModels.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/TopLevelModels.png)
 
 [`ArtificialDJ`](https://github.com/alexeismith/AutoDJ/blob/master/Source/ArtificialDJ.hpp) handles the choosing of tracks to play, as well the deciding when and how they should be mixed together. It has a random generator which encourages novelty in the decision making, using Gaussian-weighting to lean it towards 'sensible' decisions, where appropriate.
 
@@ -26,6 +26,8 @@ While a filename is assured to be unique within a given directory, we cannot ass
 ## Threads
 
 Several threads are present in AutoDJ, for everything from UI interaction to the generation of DJ mix ideas. The diagram below shows a summary of these, along with the primary tasks they perform.
+
+![Threads.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/Threads.png)
 
 JUCE was originally based on the Java concurrency model, which revolves around a dispatch loop. The dispatch loop, called the UI or 'message' thread in JUCE, handles core app functions such as graphics rendering, input handling and other utility messages. JUCE provides the [`Timer`](https://docs.juce.com/master/classTimer.html) class which, when inherited, will trigger a callback function within the inheriting class at regular intervals. To keep the graphics and input pipelines running efficiently, the message thread should not be clogged with too much extra functionality to process. Hence, most other tasks are handled by the surrounding threads. For regular updates where expensive operations are carried out, JUCE’s [`HighResolutionTimer`](https://docs.juce.com/master/classHighResolutionTimer.html) can be used, which runs on its own thread.
 
