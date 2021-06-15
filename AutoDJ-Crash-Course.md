@@ -5,7 +5,7 @@ If you haven't already, please see the [README](https://github.com/alexeismith/A
 
 ![TopLevelClasses.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/TopLevelClasses.png)
 
-A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is [`MainComponent`](https://github.com/alexeismith/AutoDJ/blob/master/Source/MainComponent.hpp), which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
+A simplified top-level class diagram is shown above (a full class list can be found [here](https://codedocs.xyz/alexeismith/AutoDJ/annotated.html)). In a JUCE application, the first class to be instantiated is [`MainComponent`](https://github.com/alexeismith/AutoDJ/blob/master/Source/MainComponent.hpp), which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
 
 The model is split into three areas of functionality: DJ mixing decisions, audio processing and data management. The diagram below gives a closer look at the classes that manage these activities.
 
