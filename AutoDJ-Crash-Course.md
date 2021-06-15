@@ -45,4 +45,4 @@ The Projucer automatically manages the packaging of resources - such as images -
 
 The actual programming happens in a traditional IDE of your choice. The IDE project file is _generated_ by the Projucer, which supports a number of major options including XCode, Visual Studio and Code::Blocks. In this sense, a JUCE project can be made truly platform-independent, as anyone can open a Projucer file and export it to their IDE on Mac, Windows or Linux. The IDE files are therefore excluded from version control, because only the Projucer file ([AutoDJ.jucer](https://github.com/alexeismith/AutoDJ/blob/master/AutoDJ.jucer)) is required.
 
-If you create a new source file in your IDE, remember to add it to the Projucer project! Any changes to build settings, flags or linking of libraries should be done in the _Exporters_ section of the Projucer, rather than your IDE.
+If you create a new source file in your IDE, remember to add it to the Projucer project! Any changes to build settings or linker flags should be done in the _Exporters_ section of the Projucer, rather than your IDE.
