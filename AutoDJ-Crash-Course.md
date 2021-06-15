@@ -1,7 +1,5 @@
 This guide will give you a crash course in the architecture of AutoDJ.
-If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims.
-
-For a much more detailed review of the project, please see the associated [master's thesis](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Alexei%20Smith%20-%20Automating%20Music%20Performance.pdf). This is too large to view on GitHub, so it must be downloaded.
+If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims. For a much more detailed review of the project, please see the associated [master's thesis](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Alexei%20Smith%20-%20Automating%20Music%20Performance.pdf). This is too large to view on GitHub, so it must be downloaded.
 
 ![TopLevelClasses.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/TopLevelClasses.png)
 
