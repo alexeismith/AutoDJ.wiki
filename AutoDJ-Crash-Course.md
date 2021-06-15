@@ -39,6 +39,8 @@ To define a custom thread, a class can inherit from [`juce::Thread`](https://doc
 
 JUCE comes with an application called the [Projucer](https://docs.juce.com/master/tutorial_new_projucer_project.html), which manages the state of the AutoDJ project. It brings together all the source code files, resources and build settings into one environment.
 
+![ProjucerScreenshot.png](https://github.com/alexeismith/AutoDJ/blob/master/Docs/Images/Projucer%20Screenshot.png)
+
 The Projucer automatically manages the packaging of resources - such as images - so that they are included in the application build. While this does increase the file size of the app, it ensures independence from any external files, meaning the user can run the application without an install process.
 
 The actual programming happens in a traditional IDE of your choice. The IDE project file is _generated_ by the Projucer, which supports a number of major options including XCode, Visual Studio and Code::Blocks. In this sense, a JUCE project can be made truly platform-independent, as anyone can open a Projucer file and export it to their IDE on Mac, Windows or Linux. The IDE files are therefore excluded from version control, because only the Projucer file ([AutoDJ.jucer](https://github.com/alexeismith/AutoDJ/blob/master/AutoDJ.jucer)) is required.
