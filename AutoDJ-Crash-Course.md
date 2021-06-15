@@ -1,9 +1,35 @@
 This guide will give you a crash course in the architecture of AutoDJ.
 If you haven't already, please see the [README](https://github.com/alexeismith/AutoDJ/blob/master/README.txt) to familiarise yourself with the overall project aims.
 
+[Top architecture]
 
+A simplified top-level class diagram is shown above. In a JUCE application, the first class to be instantiated is `MainComponent`, which owns all of the other objects. AutoDJ is based on a simplified version of the Model View Controller (MVC) architecture, where the model and views interact directly - essentially, the controller layer is part of each view.
 
+The model is split into three areas of functionality: DJ mixing decisions, audio processing and data management. The diagram below gives a closer look at the classes that manage these activities.
 
+[Top level models]
+
+`ArtificialDJ` handles the choosing of tracks to play, as well the deciding when and how they should be mixed together. It has a random generator which encourages novelty in the decision making, using Gaussian-weighting to lean it towards 'sensible' decisions, where appropriate.
+
+`AudioProcessor` delegates most of the audio signal processing to two instances of `TrackProcessor`, which apply time-stretching, filtering and gain attenuation - the parameters of which are determined by the decisions from ArtificialDJ.
+
+Both ArtificialDJ and AudioProcessor interact frequently with DataManager, which handles the logistics of data storage throughout AutoDJ including track information and audio. It also owns the MIR analysis pipeline, since this primarily deals with track data.
+
+## Data Management
+
+DataManager owns all the track information used by ArtificialDJ and AudioProcessor. It has a central array to store the TrackInfo objects relating to every track shown in the library. Elements in this array are updated when a track is added, analysed or played by the system. 
+
+The TrackInfo array is only operational during runtime; for persistent storage, DataManager uses an SQLite database. This is also updated whenever a track is added or analysed. Note that the database filename starts with a '.', which hides it from view by default on a Mac. This helps prevent the average user from being confused by its presence, or even interfering with the data inside.
+
+While a filename is assured to be unique within a given directory, we cannot assume it always points to the same data. An audio file could have been modified or replaced since AutoDJ was last launched. If we don’t check the data inside, AutoDJ could associate old analysis results with unseen audio data, which would result in poor DJ mixing. To prevent this situation, the system stores a hash of every audio file, which represents the data in a single value. The hash value of existing track data can be compared to the data found when a directory is selected at launch. If the hashes differ, the audio file will be marked for re-analysis. 
+
+## Threads
+
+Several threads are present in AutoDJ, for everything from UI interaction to the generation of DJ mix ideas. The diagram below shows a summary of these, along with the primary tasks they perform.
+
+JUCE was originally based on the Java concurrency model, which revolves around a dispatch loop. The dispatch loop, called the UI or 'message' thread in JUCE, handles core app functions such as graphics rendering, input handling and other utility messages. JUCE provides the [Timer](https://docs.juce.com/master/classTimer.html) class which, when inherited, will trigger a callback function within the inheriting class at regular intervals. To keep the graphics and input pipelines running efficiently, the message thread should not be clogged with too much extra functionality to process. Hence, most other tasks are handled by the surrounding threads. For regular updates where expensive operations are carried out, JUCE’s [HighResolutionTimer](https://docs.juce.com/master/classHighResolutionTimer.html) can be used, which runs on its own thread.
+
+To define a custom thread, a class can inherit from [`juce::Thread`](https://docs.juce.com/master/classThread.html). This requires that the class has a function called `run()`, which will be invoked when the thread is started. As shown in the diagram, the file parsing, audio analysis and AI DJ threads all make use of `juce::Thread`. Below is the code for the Artificial DJ thread, which simply runs in a loop, generating new mixes when there is space in the mix queue. It is important for a thread to check whether it should keep running, so that other threads can terminate it if needed. Most commonly, this is the case when the user has pressed exit - the main thread must then stop all other threads running before it can close.
 
 
 <!---
@@ -13,3 +39,4 @@ Info on how the Projucer works
 
 Always remember to update the Projucer project ([AutoDJ.jucer](https://github.com/alexeismith/AutoDJ/blob/master/AutoDJ.jucer)) if you add new source files, or change the names of existing ones!
 -->
+
